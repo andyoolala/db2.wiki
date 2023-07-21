@@ -1,4 +1,4 @@
-## Install db2 database main program
+## Install main program
 
 1. Get package and untar it
 ```
