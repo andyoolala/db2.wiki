@@ -26,7 +26,6 @@ db2 terminate
 db2 connect to ${DB_NAME}
 db2 unquiesce database
 ```
-
 ## Check Backup Files
 
 ```shell
