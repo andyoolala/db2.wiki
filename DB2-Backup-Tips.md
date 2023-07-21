@@ -1,5 +1,3 @@
-# DB2 Backup Tips
-
 ## Online Backup
 
 ```shell
