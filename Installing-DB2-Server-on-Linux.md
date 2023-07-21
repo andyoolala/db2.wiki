@@ -34,4 +34,7 @@ Do you want to choose a different installation directory for the fix pack? [yes/
 
 ------------------------------------------------------------------------------------
 no
+#skip
+The execution completed successfully.
 ```
+
