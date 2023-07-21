@@ -1,4 +1,4 @@
-## Check HADR status 
+## Verify HADR status 
 
 - Check HADR status ,  ** SyncMode must be Nearsync **
 
@@ -33,23 +33,23 @@ S0274955.LOG 417        0x00000D1C67CC95C8
 
 ## Switch over 
 
-- Downtime occur
 - Logon primary db server , and remove service IP
 
 ```sh
 su - root
 ip a del 10.18.1.3/21 dev bond0:1
 ```
+> Downtime start
 - logon standby db server (In this case , 10.18.1.1)
-- execute switch over commend 
+- issue takeover command 
 ```sh
 su - $instance_name
 db2 "takeover hadr on db $DB_NAME"
 ```
 - Check HADR status again
 - Add service IP
-- Downtime end
 ```
 su - root
 ip a add 10.18.1.3/21 dev bond0:1
 ```
+> Downtime end
