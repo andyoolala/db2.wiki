@@ -1,0 +1,69 @@
+## show audit info
+
+```bash
+$ db2audit describe
+DB2 AUDIT SETTINGS:
+
+Audit active: "FALSE "
+Log audit events: "FAILURE"
+Log checking events: "FAILURE"
+Log object maintenance events: "FAILURE"
+Log security maintenance events: "FAILURE"
+Log system administrator events: "FAILURE"
+Log validate events: "FAILURE"
+Log context events: "NONE"
+Return SQLCA on audit error: "FALSE "
+Audit Data Path: ""
+Audit Archive Path: ""
+
+AUD0000I  Operation succeeded.
+```
+
+## initialize db2audit
+
+1. allocate audit buffer size
+
+```bash
+$ db2 "update dbm cfg using AUDIT_BUF_SZ 64"
+```
+
+2. setup path where audit file stored
+
+```bash
+$ db2audit configure datapath ${datapath} archivepath ${archivepath}
+```
+> do not let the path's space full
+
+## operate db2audit
+
+- Start the audit
+```bash
+$ db2audit start
+```
+- Stop the audit
+```bash
+$ db2audit stop
+```
+- Reset/Clean-up the configurations
+```bash
+$ db2audit configure reset
+```
+- Flush the captured data from the buffer.
+```bash
+$ db2audit flush
+```
+##  audit policy 
+
+- create a policy
+
+```bash
+$ db2 connect to {DBNAME}
+$ db2 "create audit policy AUDSTD categories objmaint status both,secmaint status both,validate status both error type audit"
+```
+
+- enable policy on database
+```bash
+$ db2 "audit database using policy AUDSTD"
+```
+
+> this combo is use for audit login / ddl / events
