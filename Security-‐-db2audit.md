@@ -67,3 +67,9 @@ $ db2 "audit database using policy AUDSTD"
 ```
 
 > this combo is use for audit login / ddl / events
+
+- remove policy from audit object
+
+```bash
+$ db2 "audit ${audit object} remove policy"
+```
