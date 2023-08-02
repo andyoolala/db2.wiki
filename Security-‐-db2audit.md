@@ -74,6 +74,12 @@ $ db2 "audit database using policy AUDSTD"
 $ db2 "audit ${audit object} remove policy"
 ```
 
+- show audit policies and use
+```bash
+$ db2 "select * from syscat.auditpolicies"
+$ db2 "select * from syscat.audituse"
+```
+
 ##  audit policy (advanced)
 
 ### audit activities of specific table
