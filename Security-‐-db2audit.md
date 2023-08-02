@@ -73,3 +73,20 @@ $ db2 "audit database using policy AUDSTD"
 ```bash
 $ db2 "audit ${audit object} remove policy"
 ```
+
+##  audit policy (advanced)
+
+### audit activities of specific table
+
+- create policy
+```bash
+$ db2 "create audit policy AUDTAB categories execute with data status both error type audit"
+```
+- enable the policy for specified table
+```bash
+$ db2 "audit table ${TABLE_NAME} using policy AUDTAB"
+```
+- disable the policy for specified table
+```bash
+$ db2 "audit table ${TABLE_NAME} remove policy"
+```
