@@ -90,3 +90,17 @@ $ db2 "audit table ${TABLE_NAME} using policy AUDTAB"
 ```bash
 $ db2 "audit table ${TABLE_NAME} remove policy"
 ```
+
+### audit activities of user
+- create policy
+```bash
+db2 "create audit policy AUDUSR categories execute with data status both,checking status both error type audit"
+```
+- enable the policy for specified table
+```bash
+db2 "audit user ${USER_NAME} using policy AUDUSR"
+```
+- disable the policy for specified table
+```bash
+db2 "audit user ${USER_NAME} remove policy"
+```
