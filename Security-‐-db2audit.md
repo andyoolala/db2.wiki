@@ -36,15 +36,15 @@ $ db2audit configure datapath ${datapath} archivepath ${archivepath}
 
 ## operate db2audit
 
-- Start the audit
+### Start the audit
 ```bash
 $ db2audit start
 ```
-- Stop the audit
+### Stop the audit
 ```bash
 $ db2audit stop
 ```
-- Reset/Clean-up the configurations
+### Reset/Clean-up the configurations
 ```bash
 $ db2audit configure reset
 ```
@@ -110,3 +110,41 @@ db2 "audit user ${USER_NAME} using policy AUDUSR"
 ```bash
 db2 "audit user ${USER_NAME} remove policy"
 ```
+## diagnostic audit record
+
+### archive audit record to files
+
+- Flush data to datapath from the buffer
+```bash
+$ db2audit flush
+```
+
+- archive  file from datapath to archivepath
+```bash
+$ db2audit archive database {DBNAME}
+```
+
+### extract audit files
+
+- extract to text files
+
+```bash
+db2audit extract file ${file_name} from files ${andit_file}
+```
+- extract to text files
+
+- extract to delimited ASCII format
+
+```bash
+db2audit extract delasc to ${path} from files ${path} 
+```
+
+## See Also
+
+[db2audit - Audit facility administrator tool command](https://www.ibm.com/docs/en/db2/11.1?topic=commands-db2audit-audit-facility-administrator-tool)
+
+[CREATE AUDIT POLICY statement](https://www.ibm.com/docs/en/db2-big-sql/5.0.3?topic=statements-create-audit-policy)
+
+[AUDIT statement](https://www.ibm.com/docs/en/db2-big-sql/5.0.3?topic=statements-audit)
+
+
