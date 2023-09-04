@@ -129,7 +129,7 @@ $ db2audit archive database {DBNAME}
 - extract to text files
 
 ```bash
-db2audit extract file ${file_name} from files ${andit_file}
+db2audit extract file ${file_name} from files ${audit_file}
 ```
 - extract to text files
 
