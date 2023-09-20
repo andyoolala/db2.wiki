@@ -32,10 +32,10 @@ $ db2 connect to $DB_NAME
    Database Connection Information
 
 + Database server        = DB2/LINUXX8664 11.1.4.7
- SQL authorization ID   = ISTMC
+ SQL authorization ID   = $db2inst
 
 
- Local database alias   = MCDB
+ Local database alias   = $DB_NAME
 ```
 
 > Elapsed : 3 Minutes
