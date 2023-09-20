@@ -2,7 +2,7 @@
 
 1. Create the same Db2 instance
 2. Filesystem must consistent in original
-3. Ready Fully backups and related arclogs
+3. Ready fully backups and related arclog files
 
 ## Create Database
 
