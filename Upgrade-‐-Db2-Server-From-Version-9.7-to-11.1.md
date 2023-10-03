@@ -1,3 +1,11 @@
+## Verify database is ready for upgrade
+
+```bash
+$ su - $db2inst
+$ db2start
+$ /opt/ibm/db2/V11.1/instance/bin/db2ckupgrade $DB_NAME -l $LOG_FILE
+```
+
 ## upgrade instance
 
 ```bash
@@ -39,3 +47,19 @@ $ db2 connect to $DB_NAME
 ```
 
 > Elapsed : 3 Minutes
+
+## rebind packages
+
+```bash
+$ su - $db2inst
+$ db2 connect to $DB_NAME
+$ db2 "CALL SYSPROC.ADMIN_REVALIDATE_DB_OBJECTS(NULL, 'SYSIBMADM', NULL)"
+$ db2rbind $DB_NAME -l $LOG_FILE
+```
+
+## migrate execute plan objects
+
+```bash
+$ db2exmig -d $DB_NAME -e $SCHEMA_NAME_EXECUTEPLAN_TABS_LOCATED
+```
+
