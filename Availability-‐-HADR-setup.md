@@ -58,4 +58,8 @@ db2 start hadr on db ${DB_NAME} as primary
 ```
 
 8. hadr status
+```
+db2pd -d ${DB_NAME} -hadr
+```
+
 
