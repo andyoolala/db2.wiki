@@ -62,4 +62,6 @@ db2 start hadr on db ${DB_NAME} as primary
 db2pd -d ${DB_NAME} -hadr
 ```
 
+## Restore standby database
 
+repeat step 5 ~ 6 on [see also](#setup hadr database)
