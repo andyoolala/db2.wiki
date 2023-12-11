@@ -64,4 +64,4 @@ db2pd -d ${DB_NAME} -hadr
 
 ## Restore standby database
 
-repeat step 5 ~ 6 on [see also](#setup hadr database)
+repeat step 5 ~ 6 on [see also](#setup-hadr-database)
