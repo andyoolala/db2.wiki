@@ -62,6 +62,22 @@ db2 start hadr on db ${DB_NAME} as primary
 db2pd -d ${DB_NAME} -hadr
 ```
 
-## Restore standby database
+## Rebuild standby database
 
 repeat [step 5 ~ 6](#setup-hadr-database)
+
+## trouble shooting
+
+### case 1  HADR_STATE =  REMOTE CATCHUP PENDING
+
+1. check standby archive log file
+```
+db2pd -d CENTDB -hadr |grep STANDBY_LOG_FILE
+```
+2. check archive log path
+```
+db2 get db cfg for centdb |grep -i LOGARCHMETH
+```
+3. verify archive log file gap between primary & standby node , make the files in place
+
+
