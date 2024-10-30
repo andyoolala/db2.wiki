@@ -68,7 +68,7 @@ repeat [step 5 ~ 6](#setup-hadr-database)
 
 ## trouble shooting
 
-### case 1  HADR_STATE =  REMOTE CATCHUP PENDING
+### CASE 1 : HADR_STATE =  REMOTE CATCHUP PENDING
 
 1. check standby archive log file
 ```
