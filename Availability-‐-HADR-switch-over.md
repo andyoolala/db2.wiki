@@ -53,3 +53,16 @@ su - root
 ip a add 10.18.1.3/21 dev bond0:1
 ```
 > downtime end
+
+## failover
+
+- assume primary node are failed ( verify service ip not owned by primary node )
+- logon standby db node
+- if standby node is not running 
+```
+
+```
+- issue takeover by force command
+```
+db2 "takeover hadr on db $DB_NAME by force"
+```
