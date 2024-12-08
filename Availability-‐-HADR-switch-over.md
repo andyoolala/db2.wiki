@@ -60,7 +60,12 @@ ip a add 10.18.1.3/21 dev bond0:1
 - logon standby db node
 - if standby node is not running 
 ```
-
+db2start
+db2 start hadr on db ${DB_NAME} as standby
+```
+- check tablespace status
+```
+db2pd -d ${DB_NAME} -tablespaces
 ```
 - issue takeover by force command
 ```
