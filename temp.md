@@ -1,0 +1,16 @@
+--view table partition info
+
+SELECT 
+    t.TABSCHEMA,
+    t.TABNAME,
+    p.DATAPARTITIONNAME ,
+    t.DATA_PARTITION_ID,
+    t.DATA_OBJECT_L_SIZE AS LOGICAL_DATA_KB,      -- 數據邏輯空間 (KB)
+    t.INDEX_OBJECT_L_SIZE AS LOGICAL_INDEX_KB,    -- 索引邏輯空間 (KB       -- XML邏輯空間 (KB)
+    p.CARD ,
+    p.LOWVALUE,
+    p.HIGHVALUE 
+FROM SYSIBMADM.ADMINTABINFO t JOIN syscat.DATAPARTITIONS p ON t.tabschema=p.tabschema AND t.tabname=p.tabname AND  t.DATA_PARTITION_ID=p.DATAPARTITIONID 
+WHERE t.TABSCHEMA = 'SIVIEW' 
+  AND t.TABNAME = 'FHOPEHS'
+  ORDER BY t.DATA_PARTITION_ID
